@@ -1,6 +1,6 @@
 - [Home](Home)
 - [Introduction](Introduction)
-- Snapshotting
-- 2H Sword Expertise
-- Berserk Ripping
-- Gushing Wounds
+- [Snapshotting](Snapshotting)
+- [2H Sword Expertise](2hSwordExpertise)
+- [Berserk Ripping](BerserkRipping)
+- [Gushing Wounds](GushingWounds)
