@@ -18,3 +18,5 @@ These **DO NOT** work
 - Aspect of the Moonrise
 - Edgemaster's aspect
 - Ramalamadingdong
+
+Go to next page [Gushing Wounds](GushingWounds)
