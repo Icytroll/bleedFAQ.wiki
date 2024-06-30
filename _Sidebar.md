@@ -1,5 +1,5 @@
-- [Home](/Home.md)
-- [Introduction](/Introduction.md)
+- [Home](Home.md)
+- [Introduction](Introduction.md)
 - Snapshotting
 - 2H Sword Expertise
 - Berserk Ripping
