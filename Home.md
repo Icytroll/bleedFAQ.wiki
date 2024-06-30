@@ -1,11 +1,7 @@
 # Bleeds 101
 
-In Diablo 4 a bleed can be described as a physical damage over time effect that usually lasts for 5 seconds on an enemy, meaning physical and damage over time bonuses are always included when a bleed is applied to an enemy.
+Hello!
 
-A few quick facts about bleeds:
+This Wiki is an attempt at cataloging and explaining various bleed mechanics for the Barbarian class in Diablo 4.
 
-- Lasts for 5s unless the the bleed source specifically states otherwise
-- Bleed damage is distributed into portions that are dealt every 0.5s, also called ticks
-- Unlike direct damage, bleed damage cannot critically strike (unless we have Gushing Wounds, more on that later) or Overpower
-
-[D4 discord - damage calculations](https://discord.com/channels/989899054815281243/1213607031169224714/1213607031169224714)
+Please use the links in the table of contents to the right, or go to the [Introduction to Bleeds in D4](Introduction) page directly.
