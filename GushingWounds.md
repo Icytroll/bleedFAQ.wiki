@@ -58,3 +58,5 @@ critHit = (1 + 1000% + 820.4%) * 1.5
 ```
 
 So a bleed in the above example would have a combined additive\*crit multiplier that is ~7 times larger than that of a direct hit. This is of course not the whole story, we'd have to take other factors like skill damage, strength, aspects and a myriad of other multipliers into account for a complete picture. Just know that Gushing Wounds makes CSD quite attractive for bleed builds as it essentially moves the CSD out of the additive bucket and makes it a separate multiplier.
+
+Go to next page [Home](Home)
