@@ -1,4 +1,4 @@
-# Bleeds 101
+# Welcome page
 
 Hello!
 
