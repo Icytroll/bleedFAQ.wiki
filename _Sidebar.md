@@ -1,5 +1,5 @@
 - [Home](Home)
-- [Introduction](Introduction)
+- [Introduction to Bleeds in D4](Introduction)
 - [Snapshotting](Snapshotting)
 - [2H Sword Expertise](2hSwordExpertise)
 - [Berserk Ripping](BerserkRipping)
