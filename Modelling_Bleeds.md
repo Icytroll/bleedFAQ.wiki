@@ -27,6 +27,8 @@ $$
 \text{bleedTotal(0)} = \text{bleedAtk}
 $$
 
+We can check the solution by plugging the $\text{bleedTotal}(t)$ formula into the above differential equation, which does result in the right-hand-side of: $\text{bleedAtk} * \text{atks/second}$.
+
 ### Time before some total bleed amount is attained
 
 To calculate the elapsed time before `bleedTotal(t)` reaches a percentage `pct` of `bleedMax`, we can set `bleedTotal(t)` for the above equation equal to `pct*bleedMax` and solve for the time $t_{value}$:
@@ -74,11 +76,11 @@ bleedAtk = 150
 bleedMax = 3375
 ```
 
-If we then simulate how a bleed evolves using the above, we get the below image where we see the bleed growing rapidly at the start and then taporing off as the bleed ticks start to approach the applied bleeds and the total bleed thus can't grow any bigger.
+If we then simulate how a bleed evolves using the above, we get the below image where we see the bleed growing rapidly at the start and then taporing off as the bleed ticks start to approach the applied bleeds and the total bleed thus can't grow any bigger at the value of `bleedMax = 3375`. The $\text{bleedTotal}(t)$ formula seems to predict the overall behaviour quite well.
 
 ![Gushing Wounds tooltip](images/bleed_3_50.png)
 
-In the above we assumed no variance at all, however in game that's rarely the case as most bleeds are subject to weapon variance. This variance means that if the tooltip of your bleed skill shows some bleed value, the game multiplies that value with a random number in the range `[0.8,1.2]` (if the bleed is also subject to skill variance this range is increased to `[0.72,1.32]`).
+In the above we assumed no variance at all, however in game that's rarely the case as most bleeds are subject to weapon variance. This variance means that if the tooltip of your bleed skill shows some bleed value, the game multiplies that value with a random number in the range `[0.8,1.2]` when attacking (if the bleed is also subject to skill variance this range is increased to `[0.72,1.32]`).
 If we include this variance in a bleed simulation we see that even though there are ups and downs we're still able to predict the total bleed quite reliably.
 
 ![Gushing Wounds tooltip](images/bleed_3_50_variance.png)
