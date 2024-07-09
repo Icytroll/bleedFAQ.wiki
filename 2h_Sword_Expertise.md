@@ -1,3 +1,3 @@
-I'm a shitty version of Berserk Ripping
+Construction site, move along.
 
 Go to next page [Berserk Ripping](BerserkRipping)
