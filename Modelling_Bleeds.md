@@ -85,7 +85,7 @@ If we include this variance in a bleed simulation we see that even though there 
 
 ![Gushing Wounds tooltip](images/bleed_3_50_variance.png)
 
-The number of attacks per second results in smoothing out the total bleed, with higher attacks per second smoothing things out more. In this simulation we've used 1 attack per second instead of 3, and the bleed curve is a bit more bumpy compared to the figure above.
+The number of attacks per second results in smoothing out the total bleed, with higher attacks per second smoothing things out more. In this simulation we've used 1 attack per second instead of 3 and the bleed thus only stacks up to `bleedMax = 1125`.
 
 ![Gushing Wounds tooltip](images/bleed_1_50_variance.png)
 
