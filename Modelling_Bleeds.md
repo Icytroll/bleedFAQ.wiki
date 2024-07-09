@@ -18,7 +18,7 @@ with `baseDmg` being the bleed amount an attack applies **before** extra dot dur
 I won't go through the derivation here, but for those interested the $\text{bleedTotal}(t)$ formula is the result of solving the 1st order linear differential equation
 
 $$
-\frac{\partial \, \text{bleedTotal(t)}}{\partial \, t} + \frac{\text{bleedAtk} * \text{atks/second}}{\text{bleedMax}} * \text{bleedTotal}(t) = \text{bleedAtk} * \text{atks/second}
+\frac{\partial \text{bleedTotal(t)}}{\partial t} + \frac{\text{bleedAtk} * \text{atks/second}}{\text{bleedMax}} * \text{bleedTotal}(t) = \text{bleedAtk} * \text{atks/second}
 $$
 
 with the initial condition
