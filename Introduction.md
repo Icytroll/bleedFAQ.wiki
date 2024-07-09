@@ -27,6 +27,6 @@ When the next 100 bleed damage is applied at t = 6s we simply repeat the procedu
 ![Bleed stacking 4](images/bleedStack4.png)
 ![Bleed stacking 5](images/bleedStack5.png)
 
-From this last graph we can already see a tendency that occurs when stacking a bleed up, going from a tick damage of 10 to 14 to 15.6 when a new bleed was applied, it looks like the tick damage will stagnate at some point meaning we can't increase the bleed damage and thus the bleed ticks further. It turns out that for this specific case that point will be having a bleed ticking for 16.667 damage, and in the next section we'll look at how we came to this number.
+From this last graph we can already see a tendency that occurs when stacking a bleed up. Going from a tick damage of 10 to 14 to 15.6 when a new bleed was applied, it looks like the tick damage will stagnate at some point meaning we can't increase the bleed damage and thus the bleed ticks any further. It turns out that for this specific example that point will be having a bleed ticking for 16.667 damage, and in the next section we'll look at how we came to this number.
 
 Go to next page [Modelling a bleed (WIP)](ModellingBleeds)
