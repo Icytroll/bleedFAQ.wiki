@@ -2,7 +2,7 @@
 
 If we assume that we're continuously applying the same bleed to a target at some amount of attacks per second, then the expected total bleed `bleedTotal` on a target as a function of time in seconds can be expressed via:
 
-$$\text{bleedTotal}(t) = \text{bleedMax} - (\text{bleedMax}-\text{bleedAtk}) * e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}$$
+$$\displaystyle \text{bleedTotal}(t) = \text{bleedMax} - (\text{bleedMax}-\text{bleedAtk}) * e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}$$
 
 where `bleedMax` is the value at which the total bleed amount will stop growing, and `bleedAtk` is the bleed amount applied with each attack:
 
