@@ -1,6 +1,6 @@
 - [Home](Home)
-- [Introduction to Bleeds in D4](Introduction)
-- [Modelling a bleed](Modelling_Bleeds)
+- [Introduction to Bleeds in D4 (WIP)](Introduction)
+- [Modelling a bleed (WIP)](Modelling_Bleeds)
 - [Snapshotting (WIP)](Snapshotting)
 - [2H Sword Expertise (WIP)](2h_Sword_Expertise)
 - [Berserk Ripping (WIP)](Berserk_Ripping)
