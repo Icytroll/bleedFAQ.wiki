@@ -33,29 +33,11 @@ $$\text{tickDps}(t) = \dfrac{\text{bleedMax} + (\text{bleedAtk}-\text{bleedMax})
 
 If we want the total damage done by ticks at some time $t$, we have to integrate the $\text{tickDps}(t)$ formula which gives us:
 
-$$
-\text{tickTotalDamage}(t) = \dfrac{
-  \text{bleedMax}*t
-  - \dfrac{\text{bleedMax}}{\text{atks/second}} * \left(e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}-1\right)
-  * \left(\dfrac{\text{bleedMax}}{\text{bleedAtk}}-1\right)
-}
-{
-  5*(1+\text{extraDotDuration})
-}
-$$
+$$\text{tickTotalDamage}(t) = \dfrac{\text{bleedMax}*t - \dfrac{\text{bleedMax}}{\text{atks/second}} * \left(e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}-1\right) * \left(\dfrac{\text{bleedMax}}{\text{bleedAtk}}-1\right)}{5*(1+\text{extraDotDuration})}$$
 
 and if we want the averaged damage per second done by the bleed ticks up to some time t, we simply divide the $\text{tickTotalDamage}(t)$ formula by $t$:
 
-$$
-\text{tickTotalDps}(t) = \dfrac{
-  \text{bleedMax}*t
-  - \dfrac{\text{bleedMax}}{\text{atks/second}} * \left(e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}-1\right)
-  * \left(\dfrac{\text{bleedMax}}{\text{bleedAtk}}-1\right)
-}
-{
-  5*(1+\text{extraDotDuration})*t
-}
-$$
+$$\text{tickTotalDps}(t) = \dfrac{\text{bleedMax}*t - \dfrac{\text{bleedMax}}{\text{atks/second}} * \left(e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}-1\right) * \left(\dfrac{\text{bleedMax}}{\text{bleedAtk}}-1\right)}{5*(1+\text{extraDotDuration})*t}$$
 
 ## Example
 
