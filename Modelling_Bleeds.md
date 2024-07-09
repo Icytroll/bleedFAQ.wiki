@@ -39,6 +39,8 @@ and if we want the averaged damage per second done by the bleed ticks up to some
 
 $$\text{tickTotalDps}(t) = \dfrac{\text{bleedMax} * t - \dfrac{\text{bleedMax}}{\text{atks/second}} * \left(e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}-1\right) * \left(\dfrac{\text{bleedMax}}{\text{bleedAtk}}-1\right)}{5 * (1+\text{extraDotDuration}) * t}$$
 
+I should note that all of the above also applies to dots in general.
+
 ## Example
 
 Okay lets look at a short example using the above $\text{bleedTotal}(t)$ formula. Lets say we have the following setup using Flay:
