@@ -2,7 +2,7 @@
 
 If we assume that we're continuously applying the same bleed to a target at some amount of attacks per second, then the expected total bleed `bleedTotal` on a target as a function of time in seconds can be expressed via:
 
-$$\displaystyle \text{bleedTotal}(t) = \text{bleedMax} - (\text{bleedMax}-\text{bleedAtk}) * e^{-t\frac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}$$
+$$\text{bleedTotal}(t) = \text{bleedMax} - (\text{bleedMax}-\text{bleedAtk}) * e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}$$
 
 where `bleedMax` is the value at which the total bleed amount will stop growing, and `bleedAtk` is the bleed amount applied with each attack:
 
@@ -27,7 +27,7 @@ $$
 \text{bleedTotal(0)} = \text{bleedAtk}
 $$
 
-### Time before some value of bleed damage is attained
+### Time before some total bleed amount is attained
 
 To calculate the elapsed time before `bleedTotal(t)` reaches a percentage `pct` of `bleedMax`, we can set `bleedTotal(t)` for the above equation equal to `pct*bleedMax` and solve for the time $t_{value}$:
 
