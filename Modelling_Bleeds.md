@@ -13,7 +13,7 @@ bleedMax = baseDmg * (1 + extraDotDuration)^2 * 5 * atks/second
 
 with `baseDmg` being the bleed amount an attack applies **before** extra dot durations are taken into account. The formula for `bleedMax` is how we came to the result of 16.667 tick damage at the end of the [last section](Introduction), where `100 * (1 + 0)^2 * 5 * 1/3 = 166.67` gives the max that we could stack the total bleed to, and dividing this result by 10 for a 5s bleed gives us the ticking damage of 16.667.
 
-### Differential equation
+### Where does this solution come from
 
 I won't go through the derivation here, but for those interested the $\text{bleedTotal}(t)$ formula is the result of solving the 1st order linear differential equation
 
@@ -27,7 +27,7 @@ $$
 \text{bleedTotal(0)} = \text{bleedAtk}
 $$
 
-We can check the solution by plugging the $\text{bleedTotal}(t)$ formula into the left-hand-side of the differential equation and simplifying, which does result in the right-hand-side of: $\text{bleedAtk} * \text{atks/second}$.
+We can check the solution by plugging the $\text{bleedTotal}(t)$ formula into the left-hand-side of the differential equation, after evaluating the derivative and simplifying a bunch we get a result of: $\text{bleedAtk} * \text{atks/second}$, which matches the right-hand-side of the equation meaning our solution is valid.
 
 ### Time before some total bleed amount is attained
 
@@ -57,7 +57,7 @@ and if we want the averaged damage per second done by the bleed ticks up to some
 
 $$\text{tickTotalDps}(t) = \dfrac{\text{bleedMax} * t + \dfrac{\text{bleedMax}}{\text{atks/second}} * \left(e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}-1\right) * \left(\dfrac{\text{bleedMax}}{\text{bleedAtk}}-1\right)}{5 * (1+\text{extraDotDuration}) * t}$$
 
-I should note that all of the above also applies to dots in general.
+I should note that all of the above should apply to dots in general, though I haven't looked into mixing different schools of dot effects, I've only looked at bleeds so far (physical dots).
 
 ## Example
 
