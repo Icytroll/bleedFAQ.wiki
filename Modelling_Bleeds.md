@@ -1,4 +1,4 @@
-## Predicting stacked bleed amount on a target as a function of time
+## Predicting stacked bleed amount and tick damage on a target as a function of time
 
 If we assume that we're continuously applying the same bleed to a target at some amount of attacks per second, then the expected total bleed `bleedTotal` on a target as a function of time in seconds can be expressed via:
 
