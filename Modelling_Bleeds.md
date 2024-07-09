@@ -27,7 +27,7 @@ $$
 \text{bleedTotal(0)} = \text{bleedAtk}
 $$
 
-We can check the solution by plugging the $\text{bleedTotal}(t)$ formula into the above differential equation, which does result in the right-hand-side of: $\text{bleedAtk} * \text{atks/second}$.
+We can check the solution by plugging the $\text{bleedTotal}(t)$ formula into the left-hand-side of the differential equation and simplifying, which does result in the right-hand-side of: $\text{bleedAtk} * \text{atks/second}$.
 
 ### Time before some total bleed amount is attained
 
