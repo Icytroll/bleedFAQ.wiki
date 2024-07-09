@@ -13,6 +13,22 @@ bleedMax = baseDmg * (1 + extraDotDuration)^2 * 5 * atks/second
 
 with `baseDmg` being the bleed amount an attack applies **before** extra dot durations are taken into account. The formula for `bleedMax` is how we came to the result of 16.667 tick damage at the end of the [last section](Introduction), where `100 * (1 + 0)^2 * 5 * 1/3 = 166.67` gives the max that we could stack the total bleed to, and dividing this result by 10 for a 5s bleed gives us the ticking damage of 16.667.
 
+### Differential equation
+
+I won't go through the derivation here, but for those interested the $\text{bleedTotal}(t)$ formula is the result of solving the 1st order linear differential equation
+
+$$
+\frac{\partial \, \text{bleedTotal(t)}}{\partial \, t} + \frac{\text{bleedAtk} * \text{atks/second}}{\text{bleedMax}} * \text{bleedTotal}(t) = \text{bleedAtk} * \text{atks/second}
+$$
+
+with the initial condition
+
+$$
+\text{bleedTotal(0)} = \text{bleedAtk}
+$$
+
+### Time before some value of bleed damage is attained
+
 To calculate the elapsed time before `bleedTotal(t)` reaches a percentage `pct` of `bleedMax`, we can set `bleedTotal(t)` for the above equation equal to `pct*bleedMax` and solve for the time $t_{value}$:
 
 $$t_{value}(pct) = - \text{ln}\left(\frac{\text{bleedMax} - \text{bleedMax}*pct}{\text{bleedAtk} - \text{bleedMax}}\right) * \frac{\text{bleedMax}}{\text{bleedAtk * atks/second}}$$
@@ -25,19 +41,19 @@ $$t_{value}(value) = - \text{ln}\left(\frac{\text{bleedMax} - value}{\text{bleed
 
 In order to convert the total bleed on the target `bleedTotal(t)` into ticking damage we simply divide the whole thing by the amount of ticks for a bleed:
 
-$$\text{tickDamage}(t) = \dfrac{\text{bleedMax} + (\text{bleedAtk}-\text{bleedMax}) * e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}}{10*(1+\text{extraDotDuration})}$$
+$$\text{tickDamage}(t) = \dfrac{\text{bleedMax} - (\text{bleedMax}-\text{bleedAtk}) * e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}}{10*(1+\text{extraDotDuration})}$$
 
-and we can convert this to damage per second (dps) by replacing the 10 by a 5 in the denominator (2 ticks per second):
+and we can convert this to damage per second (dps) by replacing the 10 with a 5 in the denominator (2 ticks per second):
 
-$$\text{tickDps}(t) = \dfrac{\text{bleedMax} + (\text{bleedAtk}-\text{bleedMax}) * e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}}{5*(1+\text{extraDotDuration})}$$
+$$\text{tickDps}(t) = \dfrac{\text{bleedMax} - (\text{bleedMax}-\text{bleedAtk}) * e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}}{5*(1+\text{extraDotDuration})}$$
 
-If we want the total damage done by ticks at some time $t$, we have to integrate the $\text{tickDps}(t)$ formula which gives us:
+If we want the total damage done by ticks up to some time $t$, we have to integrate the $\text{tickDps}(t)$ formula which gives us:
 
-$$\text{tickTotalDamage}(t) = \dfrac{\text{bleedMax} * t - \dfrac{\text{bleedMax}}{\text{atks/second}} * \left(e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}-1\right) * \left(\dfrac{\text{bleedMax}}{\text{bleedAtk}}-1\right)}{5 * (1+\text{extraDotDuration})}$$
+$$\text{tickTotalDamage}(t) = \dfrac{\text{bleedMax} * t + \dfrac{\text{bleedMax}}{\text{atks/second}} * \left(e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}-1\right) * \left(\dfrac{\text{bleedMax}}{\text{bleedAtk}}-1\right)}{5 * (1+\text{extraDotDuration})}$$
 
 and if we want the averaged damage per second done by the bleed ticks up to some time t, we simply divide the $\text{tickTotalDamage}(t)$ formula by $t$:
 
-$$\text{tickTotalDps}(t) = \dfrac{\text{bleedMax} * t - \dfrac{\text{bleedMax}}{\text{atks/second}} * \left(e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}-1\right) * \left(\dfrac{\text{bleedMax}}{\text{bleedAtk}}-1\right)}{5 * (1+\text{extraDotDuration}) * t}$$
+$$\text{tickTotalDps}(t) = \dfrac{\text{bleedMax} * t + \dfrac{\text{bleedMax}}{\text{atks/second}} * \left(e^{-t\dfrac{\text{bleedAtk * atks/second}}{\text{bleedMax}}}-1\right) * \left(\dfrac{\text{bleedMax}}{\text{bleedAtk}}-1\right)}{5 * (1+\text{extraDotDuration}) * t}$$
 
 I should note that all of the above also applies to dots in general.
 
