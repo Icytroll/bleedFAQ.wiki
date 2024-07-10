@@ -32,20 +32,28 @@ dotMax = 3375
 
 If we then simulate how a DoT evolves using the above, we get the below image where we see the DoT growing rapidly at the start and then taporing off as the DoT ticks start to approach the applied DoTs and the total DoT thus can't grow any bigger at the value of `dotMax = 3375`. The `dotTotal(t)` formula seems to predict the overall behaviour quite well.
 
-![Gushing Wounds tooltip](images/dot_3_50.png)
+<p align="center">
+    <img align="center" src="images/dot_3_50.png" height=450>
+</p>
 
 The number of attacks per second results in smoothing out the total DoT, with higher attacks per second smoothing things out more. In this simulation we've used 1 attack per second instead of 3 and the DoT thus only stacks up to `dotMax = 1125`.
 
-![Gushing Wounds tooltip](images/dot_1_50.png)
+<p align="center">
+    <img align="center" src="images/dot_1_50.png" height=450>
+</p>
 
 In the above we assumed no variance at all, however in game that's rarely the case as most DoTs are subject to weapon variance. This variance means that if the tooltip of your DoT skill shows some DoT value, the game multiplies that value with a random number in the range `[0.8,1.2]` when attacking (if the DoT is also subject to skill variance this range is increased to `[0.72,1.32]`).
 If we include this variance in a DoT simulation we see that even though there are ups and downs we're still able to predict the total DoT quite reliably.
 
-![Gushing Wounds tooltip](images/dot_3_50_variance.png)
+<p align="center">
+    <img align="center" src="images/dot_3_50_variance.png" height=450>
+</p>
 
 In the case of barbarians where Gushing Wounds exists (DoTs can crit) we add even more variance to the DoT, here we've used the worst case of variance with 50% crit chance, but even with this we can still see that the DoT tends to follow our prediction.
 
-![Gushing Wounds tooltip](images/dot_3_50_variance_crit.png)
+<p align="center">
+    <img align="center" src="images/dot_3_50_variance_crit.png" height=450>
+</p>
 
 ### Where does this solution come from
 
