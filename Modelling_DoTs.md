@@ -13,7 +13,7 @@ dotAtk = baseDmg * (1 + extraDotDuration)
 dotMax = baseDmg * (1 + extraDotDuration)^2 * 5 * atks/second
 ```
 
-with `baseDmg` being the DoT amount an attack applies **before** extra dot durations are taken into account. The formula for `dotMax` is how we came to the result of 16.667 ticking damage at the end of the [introduction](Introduction), where `100 * (1 + 0)^2 * 5 * 1/3 = 166.67` gives the max that we could stack the total DoT to, and dividing this result by 10 for a 5s DoT gives us the ticking damage of 16.667.
+with `baseDmg` being the DoT amount an attack applies **before** extra dot durations are taken into account. The formula for `dotMax` is how we came to the result of 16.667 ticking damage at the end of the [last section](Stacking_Bleed), where `100 * (1 + 0)^2 * 5 * 1/3 = 166.67` gives the max that we could stack the total DoT to, and dividing this result by 10 for a 5s DoT gives us the ticking damage of 16.667.
 
 ### Example
 
