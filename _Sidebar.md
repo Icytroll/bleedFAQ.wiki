@@ -1,6 +1,6 @@
 - [Home](Home)
 - [Stacking a bleed](Stacking_Bleed)
-- [Modelling a stacking DoT)](Modelling_DoTs)
+- [Modelling a stacked DoT](Modelling_DoTs)
 - [Snapshotting (WIP)](Snapshotting)
 - [2H Sword Expertise (WIP)](2h_Sword_Expertise)
 - [Berserk Ripping (WIP)](Berserk_Ripping)
