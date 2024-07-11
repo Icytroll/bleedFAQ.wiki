@@ -19,4 +19,4 @@ These **DO NOT** work
 - Edgemaster's aspect
 - Ramalamadingdong
 
-Go to next page [Gushing Wounds](GushingWounds)
+Go to next page [Gushing Wounds](Gushing_Wounds)
