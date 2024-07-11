@@ -1,5 +1,4 @@
 - [Home](Home)
-- [Introduction to Bleeds in D4 (WIP)](Introduction)
 - [Stacking a bleed](Stacking_Bleed)
 - [Modelling a stacking DoT)](Modelling_DoTs)
 - [Snapshotting (WIP)](Snapshotting)
