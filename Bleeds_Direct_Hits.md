@@ -1,6 +1,6 @@
 # Berserk Ripping and 2H sword expertise
 
-## Berserk Ripping
+### Berserk Ripping
 
 The Berserk Ripping aspect in a special case of bleed for barbarian as the bleed damaged scales with the **base** damage of any direct damage you deal while berserking, and is not a fixed amount determined by a skill percentage via e.g. Flay or Rend, rather the bleed amount is determined by the aspects percentage. This can create some very powerful combinations if we can find interactions with very large direct hits that count as base damage. Note that with **base** damage we mean damage where critital strike and overpower effects are **not** included in the damage calculation.
 
@@ -24,7 +24,7 @@ These **DO NOT** work
 - Aspect of the Moonrise
 - Edgemaster's aspect
 - Wallop passive
-- Ramalamadni's Magnum Opus unique
+- Ramaladni's Magnum Opus unique
 
 ## 2H Sword expertise
 
