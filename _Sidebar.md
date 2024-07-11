@@ -2,6 +2,5 @@
 - [Stacking a bleed](Stacking_Bleed)
 - [Modelling a stacked DoT](Modelling_DoTs)
 - [Snapshotting (WIP)](Snapshotting)
-- [2H Sword Expertise (WIP)](2h_Sword_Expertise)
-- [Berserk Ripping (WIP)](Berserk_Ripping)
+- [Berserk Ripping and 2H sword expertise (WIP)](Bleeds_Direct_Hits)
 - [Gushing Wounds (WIP)](Gushing_Wounds)

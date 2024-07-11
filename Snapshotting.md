@@ -1,3 +1,3 @@
 Construction site, move along.
 
-Go to next page [2H Sword Expertise](2h_Sword_Expertise)
+Go to next page [Berserk Ripping and 2H sword expertise (WIP)](Bleeds_Direct_Hits)
