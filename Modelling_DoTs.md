@@ -2,9 +2,9 @@
 
 If we assume that we're continuously applying the same DoT to a target at some amount of attacks per second, then the expected total DoT `dotTotal` on a target as a function of time in seconds can be expressed via:
 
-$$
-\text{dotTotal}(t) = \text{dotMax} - (\text{dotMax}-\text{dotAtk}) * e^{-t\dfrac{\text{dotAtk * atks/second}}{\text{dotMax}}}
-$$
+<p align="center">
+    <img src="dotCalc/images/dotTotalFinal.png"height="110">
+</p>
 
 where `dotMax` is the value at which the total DoT amount will stop growing, and `dotAtk` is the DoT amount applied with each attack:
 
@@ -61,88 +61,88 @@ In the case of barbarians where Gushing Wounds exists (DoTs can crit) we add eve
 
 In order to convert the total DoT `dotTotal(t)` on the target into ticking damage we simply divide the whole expression by the amount of ticks for a DoT:
 
-$$
-\text{tickDamage}(t) = \dfrac{\text{dotMax} - (\text{dotMax}-\text{dotAtk}) * e^{-t\dfrac{\text{dotAtk * atks/second}}{\text{dotMax}}}}{10*(1+\text{extraDotDuration})}
-$$
+<p align="center">
+    <img src="dotCalc/images/tickDamage.png"height="130">
+</p>
 
 and we can convert this to damage per second (dps) by replacing the 10 with a 5 in the denominator (2 ticks per second):
 
-$$
-\text{tickDps}(t) = \dfrac{\text{dotMax} - (\text{dotMax}-\text{dotAtk}) * e^{-t\dfrac{\text{dotAtk * atks/second}}{\text{dotMax}}}}{5*(1+\text{extraDotDuration})}
-$$
+<p align="center">
+    <img src="dotCalc/images/tickDps.png"height="130">
+</p>
 
 If we want the total damage done by ticks up to some time $t$, we have to integrate the `tickDps(t)` formula which gives us:
 
-$$
-\text{tickTotalDamage}(t) = \dfrac{\text{dotMax} * t + \dfrac{\text{dotMax}}{\text{atks/second}} * \left(e^{-t\dfrac{\text{dotAtk * atks/second}}{\text{dotMax}}}-1\right) * \left(\dfrac{\text{dotMax}}{\text{dotAtk}}-1\right)}{5 * (1+\text{extraDotDuration})}
-$$
+<p align="center">
+    <img src="dotCalc/images/tickTotalDamage.png">
+</p>
 
 and if we want the averaged damage per second done by the DoT ticks up to some time t, we simply divide the `tickTotalDamage(t)` formula by `t`:
 
-$$
-\text{tickTotalDps}(t) = \dfrac{\text{dotMax} * t + \dfrac{\text{dotMax}}{\text{atks/second}} * \left(e^{-t\dfrac{\text{dotAtk * atks/second}}{\text{dotMax}}}-1\right) * \left(\dfrac{\text{dotMax}}{\text{dotAtk}}-1\right)}{5 * (1+\text{extraDotDuration}) * t}
-$$
+<p align="center">
+    <img src="dotCalc/images/tickTotalDps.png">
+</p>
 
 ### Time before some total DoT amount is attained
 
 To calculate the elapsed time before `dotTotal(t)` reaches a percentage `pct` of `dotMax`, we can set `dotTotal(t)` equal to `pct*dotMax` and solve for the time `t_value`:
 
-$$
-t_{value}(pct) = - \text{ln}\left(\frac{\text{dotMax} - \text{dotMax}*pct}{\text{dotAtk} - \text{dotMax}}\right) * \frac{\text{dotMax}}{\text{dotAtk * atks/second}}
-$$
+<p align="center">
+    <img src="dotCalc/images/tValuePct.png"height="110">
+</p>
 
 with `ln` denoting the natural logarithm and `pct` having the range `dotAtk/dotMax <= pct < 1` (1 not allowed). If we're interested in how long it takes for the DoT to reach a generic value we can also just replace `dotMax*pct` in the nominator inside the logarithm with that value, with the permissable range then being `dotAtk <= value < dotMax`:
 
-$$
-t_{value}(value) = - \text{ln}\left(\frac{\text{dotMax} - value}{\text{dotAtk} - \text{dotMax}}\right) * \frac{\text{dotMax}}{\text{dotAtk * atks/second}}
-$$
+<p align="center">
+    <img src="dotCalc/images/tValueValue.png"height="110">
+</p>
 
 ## Where does this solution come from? (calculus ahead)
 
 For those interested, this problem is very similar to that of finding the temperature `T` of a cup of coffee as it cools to room temperature `T_0`. These problems share the same form of governing relation, or, differential equation, namely that the derivative of our solution is a function of the difference between our solution and some target value, multiplied by a constant `k` specific to the problem:
 
-$$
-\frac{dT(t)}{dt} = k(T(t) - T_0)
-$$
+<p align="center">
+    <img src="dotCalc/images/dTdt.png" height="110">
+</p>
 
 and the solution of this problem has the form:
 
-$$
-T(t) = T_0 + Ce^{kt}
-$$
+<p align="center">
+    <img src="dotCalc/images/Tt.png" height="100">
+</p>
 
 where `C` is determined via an initial condition. In our case for determining the evolution of the total DoT amount on a target the differential equation looks like:
 
-$$
-\frac{d \text{dotTotal(t)}}{d t} = - \frac{\text{dotAtk} * \text{atks/second}}{\text{dotMax}} \left(\text{dotTotal}(t) - \text{dotMax}\right)
-$$
+<p align="center">
+    <img src="dotCalc/images/dotTotalDiff.png" height="110">
+</p>
 
 and our general solution is thus:
 
-$$
-\text{dotTotal}(t) = \text{dotMax} + Ce^{-\dfrac{\text{dotAtk * atks/second}}{\text{dotMax}}t}
-$$
+<p align="center">
+    <img src="dotCalc/images/dotTotalGeneral.png" height="110">
+</p>
 
 For the initial condition of our problem I've chosen that at time `t = 0` we start attacking and thus apply our first dot with a value of `dotAtk`:
 
-$$
-\text{dotTotal}(0) = \text{dotAtk} = \text{dotMax} + Ce^{-\dfrac{\text{dotAtk * atks/second}}{\text{dotMax}} 0}
-$$
+<p align="center">
+    <img src="dotCalc/images/dotTotal0.png" height="110">
+</p>
 
 which when simplified and solving for `C` becomes:
 
-$$
-\text{dotAtk} = \text{dotMax} + Ce^{0}
-$$
+<p align="center">
+    <img src="dotCalc/images/C0.png" height="80">
+</p>
 
-$$
-C = \text{dotAtk} - \text{dotMax}
-$$
+<p align="center">
+    <img src="dotCalc/images/C.png" height="80">
+</p>
 
 Plugging this into our general solution above gives the particular solution for `dotTotal(t)` that is stated at the top of this page (which is slightly reordered for better intuition):
 
-$$
-\text{dotTotal}(t) = \text{dotMax} + (\text{dotAtk}-\text{dotMax}) * e^{-t\dfrac{\text{dotAtk * atks/second}}{\text{dotMax}}}
-$$
+<p align="center">
+    <img src="dotCalc/images/dotTotal.png" height="110">
+</p>
 
 Go to next page [Snapshotting (WIP)](Snapshotting)
