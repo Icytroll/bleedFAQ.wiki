@@ -8,7 +8,7 @@ The Berserk Ripping aspect in a special case of bleed for barbarian as the bleed
     <img src="images/BR.png">
 </p>
 
-Because Berserk Ripping works off of base damage there are some things to watch out for that do not interact with it and thus doesn't boost the resulting bleeds. A non-exhaustive of things that do and don't interact with Berserk Ripping includes:
+Because Berserk Ripping works off of base damage there are some things to watch out for that do not interact with it and thus doesn't boost the resulting bleeds. A non-exhaustive list of things that do and don't interact with Berserk Ripping includes:
 
 These **DO** work
 
@@ -46,7 +46,7 @@ Mechanically there's no difference between Berserk Ripping and 2H sword expertis
 - Whenever you're using a skill where a weapon can be assigned, 2H sword expertise does work on the direct damage that the skill does, anything beyond that and 2H sword expertise will not convert direct hits to a bleed.
 - On the other hand Berserk Ripping works on virtually all damage that you yourself do (exceptions being Rupture dmg and the Skullbreaker aspect, as well as damage caused by Call of the Ancients)
 
-In short, if a skill "Requires" a weapon in the tooltip 2H sword expertise will work with it (as shown with Leap below), whereas if there's no requirement of a weapon in a skill tooltip it doesn't work with 2H sword expertise (as shown with Ground Stomp).
+In short, if a skill "Requires" a weapon in the tooltip (be it any, blunt, dual-wield or slashing), 2H sword expertise will work with it (as shown with Leap below), whereas if there's no requirement of a weapon in a skill tooltip it doesn't work with 2H sword expertise (as shown with Ground Stomp).
 
 <p align="center">
     <img src="images/Leap.png" height=450>
