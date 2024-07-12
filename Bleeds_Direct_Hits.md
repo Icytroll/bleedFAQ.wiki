@@ -23,7 +23,6 @@ These **DO NOT** work
 - Aspect of Adaptability
 - Aspect of the Moonrise
 - Edgemaster's aspect
-- Wallop passive
 - Ramaladni's Magnum Opus unique
 
 ## 2H Sword expertise
