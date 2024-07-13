@@ -20,6 +20,8 @@ These **DO** work
 
 These **DO NOT** work
 
+- Wallop passive
+- Basic dmg gems
 - Aspect of Adaptability
 - Aspect of the Moonrise
 - Edgemaster's aspect
