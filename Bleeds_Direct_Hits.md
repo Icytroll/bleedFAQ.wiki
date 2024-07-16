@@ -17,6 +17,9 @@ These **DO** work
 - Retribution aspect
 - Paingorger's unique
 - Bash Cleave tempers
+- Counteroffensive passive
+- Pit Fighter passive
+- Slaying Strike passive
 
 These **DO NOT** work
 
