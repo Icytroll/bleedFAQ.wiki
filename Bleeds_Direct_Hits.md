@@ -30,7 +30,7 @@ These **DO NOT** work
 - Aspect of the Moonrise
 - Edgemaster's aspect
 - Ramaladni's Magnum Opus unique
-- Rage of Harrogath unique CDR
+- Rage of Harrogath unique (causing enemies to bleed reduces ability cooldowns)
 
 ## 2H Sword expertise
 
