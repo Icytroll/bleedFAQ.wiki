@@ -46,6 +46,8 @@ These **DO NOT** work
 - Ramaladni's Magnum Opus unique
 - Rage of Harrogath unique (causing enemies to bleed reduces ability cooldowns)
 
+As a rule of thumb these lists also apply to 2H sword expertise, however there are a few limitations which we'll get into below.
+
 ## 2H Sword expertise
 
 2H sword expertise is part of the Technique/Arsenal system that's available to Barbarians. It's made up of two parts:
@@ -61,7 +63,7 @@ We should note that when 2H sword expertise is put in the technique slot while a
     <img src="images/2h.png" height=450>
 </p>
 
-Mechanically there's no difference between Berserk Ripping and 2H sword expertise, they both convert some percentage of the direct hits base dmg to a bleed on the target, and as a rule of thumb 2H sword expertise also follows the same list of interactions as stated for Berserk Ripping above, however it is limited to the following compared to Berserk Ripping:
+Mechanically there's no difference between Berserk Ripping and 2H sword expertise, they both convert some percentage of the direct hits base dmg to a bleed on the target, however 2H sword expertise is limited to the following compared to Berserk Ripping:
 
 - Whenever you're using a skill where a weapon can be assigned, 2H sword expertise does work on the direct **base** damage that the skill does (excluding skill), anything beyond that and 2H sword expertise will not convert direct hits to a bleed.
 - On the other hand Berserk Ripping works on virtually all damage that you yourself do (exceptions being Rupture dmg and the Skullbreaker aspect, as well as damage caused by Call of the Ancients)
