@@ -24,6 +24,7 @@ These **DO** work
 These **DO NOT** work
 
 - Wallop passive
+- Enhanced Death Blow (increased boss dmg)
 - Basic dmg gems
 - Core dmg affix
 - Aspect of Adaptability
