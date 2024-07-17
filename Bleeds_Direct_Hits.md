@@ -20,7 +20,7 @@ These **DO** work
 - Berserking dmg affix
 - Healthy dmg affix
 - Fortified dmg affix
-- Vulnerable dmg affix
+- Vulnerable dmg affix (if vulnerable when direct hit lands)
 - Critical strike dmg affix (via GW)
 - Elements aspect (phys buff)
 - Inner Calm aspect
