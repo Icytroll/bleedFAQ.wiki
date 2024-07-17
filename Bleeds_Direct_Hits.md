@@ -12,6 +12,11 @@ Because Berserk Ripping works off of base damage there are some things to watch 
 
 These **DO** work
 
+- Berserking (x25% global multiplier)
+- Physical dmg affix
+- With bleeding dmg affix
+- Berserking dmg affix
+- Vulnerable dmg affix
 - Elements aspect (phys buff)
 - Inner Calm aspect
 - Retribution aspect
@@ -23,9 +28,12 @@ These **DO** work
 
 These **DO NOT** work
 
+- Vs bleeding dmg affix
 - Wallop passive
 - Enhanced Death Blow (increased boss dmg)
-- Basic dmg gems
+- Enhanced Lunging Strike
+- Furious Upheaval
+- Basic dmg gems/affix
 - Core dmg affix
 - Aspect of Adaptability
 - Aspect of the Moonrise
@@ -50,7 +58,7 @@ We should note that when 2H sword expertise is put in the technique slot while a
 
 Mechanically there's no difference between Berserk Ripping and 2H sword expertise, they both convert some percentage of the direct hits base dmg to a bleed on the target, however 2H sword expertise does have some limitations compared to Berserk Ripping, which often leaves it unused in favour of BR. Specifically:
 
-- Whenever you're using a skill where a weapon can be assigned, 2H sword expertise does work on the direct damage that the skill does, anything beyond that and 2H sword expertise will not convert direct hits to a bleed.
+- Whenever you're using a skill where a weapon can be assigned, 2H sword expertise does work on the direct **base** damage that the skill does (excluding skill), anything beyond that and 2H sword expertise will not convert direct hits to a bleed.
 - On the other hand Berserk Ripping works on virtually all damage that you yourself do (exceptions being Rupture dmg and the Skullbreaker aspect, as well as damage caused by Call of the Ancients)
 
 In short, if a skill "Requires" a weapon in the tooltip (be it any, blunt, dual-wield or slashing), 2H sword expertise will work with it (as shown with Leap below), whereas if there's no requirement of a weapon in a skill tooltip it doesn't work with 2H sword expertise (as shown with Ground Stomp).
