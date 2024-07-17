@@ -22,7 +22,7 @@ These **DO** work
 - Fortified dmg affix
 - Vulnerable dmg affix (if vulnerable when direct hit lands)
 - Critical strike dmg affix (via GW)
-- Elements aspect (phys buff)
+- Elements aspect (physical buff)
 - Inner Calm aspect
 - Retribution aspect
 - Paingorger's unique
