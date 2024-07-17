@@ -34,12 +34,12 @@ These **DO** work
 These **DO NOT** work
 
 - Vs bleeding dmg affix
+- Basic dmg gems/affix
+- Core dmg affix
 - Wallop passive
 - Enhanced Death Blow (increased boss dmg)
 - Enhanced Lunging Strike
 - Furious Upheaval
-- Basic dmg gems/affix
-- Core dmg affix
 - Aspect of Adaptability
 - Aspect of the Moonrise (basic dmg portion)
 - Edgemaster's aspect
