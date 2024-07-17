@@ -15,6 +15,7 @@ These **DO** work
 - Weapon dmg
 - Mainstat
 - Berserking (x25% global multiplier)
+- All dmg affix
 - Physical dmg affix
 - With bleeding dmg affix
 - Berserking dmg affix
