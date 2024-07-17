@@ -12,11 +12,16 @@ Because Berserk Ripping works off of base damage there are some things to watch 
 
 These **DO** work
 
+- Weapon dmg
+- Mainstat
 - Berserking (x25% global multiplier)
 - Physical dmg affix
 - With bleeding dmg affix
 - Berserking dmg affix
+- Healthy dmg affix
+- Fortified dmg affix
 - Vulnerable dmg affix
+- Critical strike dmg affix (via GW)
 - Elements aspect (phys buff)
 - Inner Calm aspect
 - Retribution aspect
@@ -36,7 +41,7 @@ These **DO NOT** work
 - Basic dmg gems/affix
 - Core dmg affix
 - Aspect of Adaptability
-- Aspect of the Moonrise
+- Aspect of the Moonrise (basic dmg portion)
 - Edgemaster's aspect
 - Ramaladni's Magnum Opus unique
 - Rage of Harrogath unique (causing enemies to bleed reduces ability cooldowns)
@@ -56,7 +61,7 @@ We should note that when 2H sword expertise is put in the technique slot while a
     <img src="images/2h.png" height=450>
 </p>
 
-Mechanically there's no difference between Berserk Ripping and 2H sword expertise, they both convert some percentage of the direct hits base dmg to a bleed on the target, however 2H sword expertise does have some limitations compared to Berserk Ripping, which often leaves it unused in favour of BR. Specifically:
+Mechanically there's no difference between Berserk Ripping and 2H sword expertise, they both convert some percentage of the direct hits base dmg to a bleed on the target, and as a rule of thumb 2H sword expertise also follows the same list of interactions as stated for Berserk Ripping above, however it is limited to the following compared to Berserk Ripping:
 
 - Whenever you're using a skill where a weapon can be assigned, 2H sword expertise does work on the direct **base** damage that the skill does (excluding skill), anything beyond that and 2H sword expertise will not convert direct hits to a bleed.
 - On the other hand Berserk Ripping works on virtually all damage that you yourself do (exceptions being Rupture dmg and the Skullbreaker aspect, as well as damage caused by Call of the Ancients)
