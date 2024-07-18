@@ -12,4 +12,4 @@ A few quick facts about bleeds:
 - Bleed damage is dealth periodically every 0.5s, with each damage instance being called a bleed tick
 - Unlike direct damage, bleed damage cannot overpower or critically strike (unless we have Gushing Wounds, more on that in a later section)
 
-Please use the links in the table of contents to the right, or go to the next section [Stacking a bleed](Stacking_A_Bleed) page directly.
+Please use the links in the table of contents to the right, or go to the next section [Snapshotting](Snapshotting) directly.

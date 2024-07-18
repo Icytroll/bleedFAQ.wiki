@@ -145,4 +145,4 @@ Plugging this into our general solution above gives the particular solution for 
     <img src="dotCalc/images/dotTotal.png" height="110">
 </p>
 
-Go to next page [Snapshotting (WIP)](Snapshotting)
+Go to next page [Berserk Ripping and 2H sword expertise](Bleeds_Direct_Hits)

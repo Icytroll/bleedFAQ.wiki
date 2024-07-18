@@ -1,6 +1,6 @@
 - [Home](Home)
+- [Snapshotting](Snapshotting)
 - [Stacking a bleed](Stacking_A_Bleed)
 - [Modelling a stacked DoT](Modelling_DoTs)
-- [Snapshotting (WIP)](Snapshotting)
 - [Berserk Ripping and 2H sword expertise](Bleeds_Direct_Hits)
 - [Gushing Wounds](Gushing_Wounds)
