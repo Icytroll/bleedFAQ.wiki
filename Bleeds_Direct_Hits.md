@@ -13,7 +13,7 @@ Because Berserk Ripping works off of base damage there are some things to watch 
 These **DO** work
 
 - Weapon dmg
-- Skill dmg
+- Skill%
 - Mainstat
 - Berserking (x25% global multiplier)
 - All dmg affix
