@@ -41,6 +41,8 @@ These **DO NOT** work
 - Basic dmg gems/affix
 - Core dmg affix
 - Death Blow dmg temper
+- Charge dmg temper
+- Kick dmg temper
 - Wallop passive
 - Enhanced Death Blow (increased boss dmg)
 - Enhanced Lunging Strike
