@@ -43,6 +43,8 @@ These **DO NOT** work
 - Death Blow dmg temper
 - Charge dmg temper
 - Kick dmg temper
+- Dust Devil dmg temper
+- Twister Dust Devil dmg
 - Wallop passive
 - Enhanced Death Blow (increased boss dmg)
 - Enhanced Lunging Strike
