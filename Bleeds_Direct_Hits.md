@@ -40,6 +40,7 @@ These **DO NOT** work
 - Vs bleeding dmg affix
 - Basic dmg gems/affix
 - Core dmg affix
+- Death Blow dmg temper
 - Wallop passive
 - Enhanced Death Blow (increased boss dmg)
 - Enhanced Lunging Strike
