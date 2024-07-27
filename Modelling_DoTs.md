@@ -88,7 +88,7 @@ dotMax  = 987.4 * 5 * 60/21
         = 13977.15
 ```
 
-with `(1-74%)` being the inherent damage reduction of lvl 100 training dummies (74% DR), we divide `dotAtk` by 10 to get tick dmg. The `60/21` part for `dotMax` represents attacks per second, which comes from the game operating with 60 fps for combat-animations and 76.5% attack speed with 1.1 weapon speed resulting in 21 frames between each Rend attack/animation. I won't go too much into it here, but we can't just assume that the atks/second parameter of `dotMax` can be calculated as `1.1*(1+76.5%) = 1.941` atks per second, we have to do what's called ´breakpoint testing` in order to get accurate in-game atks per second (read more about attack speed [in this Maxroll article](https://maxroll.gg/d4/resources/attack-speed-mechanics#breakpoints-header)).
+with `(1-74%)` being the inherent damage reduction of lvl 100 training dummies (74% DR), and we divide `dotAtk` by 10 to get tick dmg. The `60/21` part for `dotMax` represents attacks per second, which comes from the game operating with 60 fps for combat-animations and 76.5% attack speed with 1.1 weapon speed resulting in 21 frames between each Rend attack/animation. I won't go too much into it here, but we can't just assume that the atks/second parameter of `dotMax` can be calculated as `1.1*(1+76.5%) = 1.941` atks per second, we have to do what's called ´breakpoint testing` in order to get accurate in-game atks per second (read more about attack speed [in this Maxroll article](https://maxroll.gg/d4/resources/attack-speed-mechanics#breakpoints-header)).
 
 Now that we have the variables for our stacked DoT prediction, we can plot the data gathered from the above dummy test and compare with our prediction:
 
