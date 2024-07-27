@@ -15,7 +15,7 @@ dotMax = baseDmg * (1 + extraDotDuration)^2 * 5 * atks/second
 
 with `baseDmg` being the DoT amount an attack applies **before** extra dot durations are taken into account. The formula for `dotMax` is how we came to the result of 16.667 ticking damage at the end of the [last section](Stacking_Bleed), where `100 * (1 + 0)^2 * 5 * 1/3 = 166.67` gives the max that we could stack the total DoT to, and dividing this result by 10 for a 5s DoT gives us the ticking damage of 16.667.
 
-### Example
+## Example with DoT simulation
 
 Okay lets look at a short example using the above `dotTotal(t)` formula. Lets say we have the following setup using Flay:
 
@@ -56,6 +56,58 @@ In the case of barbarians where Gushing Wounds exists (DoTs can crit) we add eve
 <p align="center">
     <img align="center" src="images/dot_3_50_variance_crit.png" height=450>
 </p>
+
+## Example with in-game tick dmg
+
+Lets look some in-game numbers as well just to make sure all this is not just some made-up nonsense. In this example I'm hitting 3 dummies with dual-wield Rend for about 40 seconds and then noting down the bleed ticks afterwards via a recording.
+
+<p align="center">
+    <img align="center" src="images/rend_dummies.png" height=450>
+</p>
+
+Notable in-game stats are:
+
+```
+Weapon dmg: 3342
+Rend bleed modifier at 5/5: 134.4%
+Strength: 1370
+Additive dmg: 253.5%
+Additive dmg w/o dmg vs healthy: 197.5%
+Weapon speed: 1.1
+Attack speed bonus: 76.5%
+```
+
+(note that I'm including additive dmg w/o dmg vs healthy because the dummies went below 85% health during testing). From all these stats we can calculate `dotAtk` and `dotMax` for the "with dmg vs healthy" case:
+
+```
+Variables with dmg vs healthy:
+dotAtk  = 3342 * 134.4% * (1+1370/1000) * (1+253.5%) * (1-74%) / 0.1
+        = 987.4
+dotMax  = 987.4 * 5 * 60/21
+        = 987.4 * 5 * 2.857
+        = 13977.15
+```
+
+with `(1-74%)` being the inherent damage reduction of lvl 100 training dummies (74% DR), we divide `dotAtk` by 10 to get tick dmg. The `60/21` part for `dotMax` represents attacks per second, which comes from the game operating with 60 fps for combat-animations and 76.5% attack speed with 1.1 weapon speed resulting in 21 frames between each Rend attack/animation. I won't go too much into it here, but we can't just assume that the atks/second parameter of `dotMax` can be calculated as `1.1*(1+76.5%) = 1.941` atks for second, we have to do what's called ´breakpoint testing` in order to get accurate in-game atks per second (read more about attack speed [in this Maxroll article](https://maxroll.gg/d4/resources/attack-speed-mechanics#breakpoints-header)).
+
+Now that we have the variables for our stacked DoT prediction, we can plot the data gathered from the above dummy test and compared with our prediction:
+
+<p align="center">
+    <img align="center" src="images/rend_stacked_tick_dmg.png" height=450>
+</p>
+
+As we can see the green line (Prediction with dmg vs healthy) follows the initial bleed tick buildup quite nicely up until the point where the dummies go below 85% health and the additive dmg vs healthy stat stops working at ~15 seconds. After this point the bleed ticks stabilize towards a value that uses:
+
+```
+Variables w/o dmg vs healthy:
+dotAtk  = 3342 * 134.4% * (1+1370/1000) * (1+197.5%) * (1-74%) / 0.1
+        = 823.4
+dotMax  = 823.4 * 5 * 60/21
+        = 823.4 * 5 * 2.857
+        = 11762.95
+```
+
+for the light-blue line (Prediction without dmg vs healthy).
 
 ## DoT tick damage
 
