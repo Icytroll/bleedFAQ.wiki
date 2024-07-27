@@ -59,7 +59,7 @@ In the case of barbarians where Gushing Wounds exists (DoTs can crit) we add eve
 
 ## Example with in-game tick dmg
 
-Lets look some in-game numbers as well just to make sure all this is not just some made-up nonsense. In this example I'm hitting 3 dummies with dual-wield Rend for about 40 seconds and then noting down the bleed ticks afterwards via a recording.
+Lets look at some in-game numbers as well just to make sure all this is not just some made-up nonsense. In this example I'm hitting 3 dummies with dual-wield Rend for about 40 seconds and then noting down the bleed ticks afterwards via a recording.
 
 <p align="center">
     <img align="center" src="images/rend_dummies.png" height=450>
