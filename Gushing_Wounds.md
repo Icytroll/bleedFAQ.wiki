@@ -1,3 +1,5 @@
+_Updated for season 4_
+
 # Gushing Wounds
 
 Gushing Wounds is a Barbarian Key Passive that greatly augments all of our bleeds by letting them interact with our Critical Strike Chance (CHC) and Critical Strike Damage (CSD), where bleeds and dots in general do not get to interact with critical strike effects. The ability tooltip can be seen below, however I'd like to rewrite that description with how it actually works in-game:

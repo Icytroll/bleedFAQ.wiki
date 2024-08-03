@@ -1,3 +1,5 @@
+_Updated for season 4_
+
 # Berserk Ripping and 2H sword expertise
 
 ### Berserk Ripping

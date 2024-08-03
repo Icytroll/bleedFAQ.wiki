@@ -1,3 +1,5 @@
+_Updated for season 4_
+
 The subject of stacking bleeds ontop of each other, i.e. applying another bleed before the previous one runs out, deserves a short explanation.
 
 Lets imagine that we're applying 100 bleed damage to a target every 3 seconds starting at t = 0 seconds. We can represent the first bleed application with the diagram below, where the x-axis represents time and the y-axis represents the tick damage of the current bleed, in this case for a normal bleed that ticks out over 5s we will get a total of 10 ticks each dealing 10 damage every 0.5s.

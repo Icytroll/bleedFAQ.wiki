@@ -1,3 +1,5 @@
+_Updated for season 4_
+
 ## Snapshotting
 
 A fundamental aspect of bleeds and dots in general is that they can snapshot dmg bonus effects at the moment a bleed is applied, meaning that for example if a target is vulnerable for 2 seconds and a bleed is applied during that time, the bleed amount will retain the vulnerable dmg bonus for the whole of its duration even after the vulnerable debuff runs out. Same goes for the generic x25% Berserking dmg bonus, if we're berserking at the moment we apply a bleed, the x25% dmg bonus from berserking stays for the duration of that bleed application until it runs out.

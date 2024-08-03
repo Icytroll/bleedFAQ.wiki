@@ -1,3 +1,5 @@
+_Updated for season 4_
+
 ## Predicting stacked DoT amount and tick damage on a target as a function of time
 
 If we assume that we're continuously applying the same DoT to a target at some amount of attacks per second, then the expected total DoT `dotTotal` on a target as a function of time in seconds can be expressed via:
