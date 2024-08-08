@@ -1,10 +1,16 @@
-_Updated for season 4_
+_Updated for season 5_
 
 # Gushing Wounds
 
 Gushing Wounds is a Barbarian Key Passive that greatly augments all of our bleeds by letting them interact with our Critical Strike Chance (CHC) and Critical Strike Damage (CSD), where bleeds and dots in general do not get to interact with critical strike effects. The ability tooltip can be seen below, however I'd like to rewrite that description with how it actually works in-game:
 
-**_When causing an enemy to bleed, you have a chance equal to [the "Critical Strike Chance" stat in your statsheet] to increase the bleed by an amount equal to [the "Critical Strike Damage" stat in your statsheet]._**
+**_When causing an enemy to bleed, you have a chance equal to [the "Critical Strike Chance" stat in your statsheet] to increase the bleed by 70%[x], and also increased by 100%[+] of [the "Critical Strike Damage" stat in your statsheet]._**
+
+In season 5 this boils down to the additive part of our damage breakdown when a bleed crits to be:
+
+`... * (1 + additive% + statsheetCSD%) * 1.7 * ...`
+
+_Supporting data can be found in [this Google sheet](https://docs.google.com/spreadsheets/d/1B_uKunScJFTG3Vi_gqjrGFvlijiJHUC0vmwYIIs61XA/edit?gid=10232420#gid=10232420)_
 
 <p align="center">
     <img src="images/GW.png">
@@ -24,76 +30,84 @@ The magenta value is an attempt to incorporate all the critical damage effects t
 totalStatSheetCSD = (1+rawCSD%)*(1+50%)*(1+HH%)*(1+GF%) - 1
 ```
 
-where `rawCSD%` is the number shown in the green box, `HH%` is the multiplicative amount gained via the Heavy Handed skill passive, and `GF%` is the x100% CSD bonus gained from equipping the über unique sword, The Grandfather. Though there are more than just Heavy Handed and Grandfather that provides a multiplicative CSD bonus, for barbarians they are the only ones that affect the statsheet CSD, meaning they are the only ones to affect how much bleeds are scaled by when they crit via Gushing Wounds.
+where `rawCSD%` is the number shown in the green box, `HH%` is the multiplicative amount gained via the Heavy Handed skill passive, and `GF%` is the x100% CSD bonus gained from equipping the mythic unique sword, The Grandfather. Though there are more than just Heavy Handed and Grandfather that provides a multiplicative CSD bonus, for barbarians they are the only ones that affect the statsheet CSD, meaning they are the only ones to affect how much bleeds are scaled by when they crit via Gushing Wounds.
 
-One thing to be clear about with the total statsheet CSD is that it tells you the amount of damage you will do when you crit, not the amount that is added onto a regular attack when critting. Not only can this be slightly unintuitive depending on how one thinks about critical strikes in general, but it's certainly misleading in the sense that this value is described as "Extra damage granted to Skills when they Critically Strike", which is absolutely not the general case when a crit is calculated. I won't go too far into this here, just know that you should **never** assume that the magenta value is being used by the game for calculations, it's merely an (incorrect) attempt by Blizzard to show the player how hard their crits hit for. **Always** use the raw CSD value (green) to do calculations with.
+One thing to be clear about with the total statsheet CSD is that it tries to tell you the amount of damage you will do when you crit, not the amount that is added onto a regular attack when critting. Not only can this be slightly unintuitive depending on how one thinks about critical strikes in general, but it's certainly misleading in the sense that this value is described as "Extra damage granted to Skills when they Critically Strike", which is absolutely not the general case when a crit is calculated. I won't go too far into this here, just know that you should **never** assume that the magenta value is being used by the game for calculations, it's merely an (incorrect) attempt by Blizzard to show the player how hard their crits hit for. **Always** use the raw CSD value (green) to do calculations with.
 
 <p align="center">
     <img src="images/rawCrit.png">
 </p>
 
-With all that being said, Gushing Wounds is a rare exception to this pattern of the game using raw values for calculations. When using it as a crit multiplier in damage calculations for bleeds we simply write:
+With all that being said, Gushing Wounds is a rare exception to this pattern of the game using raw values for calculations.
+
+## Using Gushing Wounds in damage calculations
+
+As stated further up, Gushing Wounds augments the additive part of the damage calculation for bleed crits in the following way:
 
 ```
-GWmult = 1 + totalStatSheetCSD% * 140%
+Without GW:
+additive_mult    = (1 + additive%)
+
+With GW:
+GW_additive_mult = (1 + additive% + StatSheetCSD%) * 1.7
 ```
 
-and if we wanted to rewrite this to using the raw CSD% from gear and paragon for consistencies sake, we get
+If we wanted to rewrite the GW version to use the raw CSD% from gear and paragon, we get:
 
 ```
-GWmult = 1 + ( (1+rawCSD%)*(1+50%)*(1+HH%)*(1+GF%) - 1 ) * 140%
-       = 2.1 * (1+rawCSD%)*(1+HH%)*(1+GF%) - 0.4
+GW_additive_mult = (1 + additive% + (1+rawCSD%)*(1+50%)*(1+HH%)*(1+GF%) - 1) * 1.7
+                 = 1.7*additive% + (2.55+2.55*rawCSD%)*(1+HH%)*(1+GF%)
 ```
 
-For the case where no crit damage multipliers are present the above simplifies to
+and for the case where no crit damage multipliers are present the above simplifies to:
 
 ```
-GWmult = 2.1*rawCSD% + 1.7
+GW_additive_mult = 1.7*additive% + 2.55 + 2.55*rawCSD%
 ```
 
-This means that if we for example have 1000% total additive damage and 820.4% raw CSD with no additional CSD multipliers, a bleed that crit via Gushing Wounds will have a combined additive\*crit multiplier of
+This means that if we for example have 1000% total additive damage and 820.4% raw CSD with no additional CSD multipliers, a bleed that crits via Gushing Wounds will have an augmented additive multiplier of:
 
 ```
-critBleed = (1 + 1000%) * (2.1*820.4% + 1.7)
-          = 11 * 18.93
-          = 208.2
+GW_additive_mult = 1.7*1000% + 2.55 + 2.55*820.4%
+                 = 40.47
 ```
 
-This is quite a bit more powerful compared to direct hits which only scale off of a x1.5 multiplier, if we were to use the same values for a direct hit we'd get a combined additive\*crit multiplier of
+When pairing the `GW_additive_mult` formula with critical strike chance (CSC) for use in general damage calculations to get an average of crit and noncrit damage, we get the following:
 
 ```
-critHit = (1 + 1000% + 820.4%) * 1.5
-        = 19.2 * 1.5
-        = 28.8
+GW_average_additive_mult = (1-CSC%)*(1+additive%) + CSC%*( 1.7*additive% + (2.55+2.55*rawCSD%)*(1+HH%)*(1+GF%) )
 ```
 
-So a bleed in the above example would have a combined additive\*crit multiplier that is ~7 times larger than that of a direct hit. This is of course not the whole story, we'd have to take other factors like skill damage, strength, aspects and a myriad of other multipliers into account for a complete picture. Just know that Gushing Wounds makes CSD quite attractive for bleed builds as it essentially moves the CSD out of the additive bucket and makes it a separate multiplier.
-
-When pairing the `GWmult` formula with critical strike chance for use in general damage calculations to get an average of crit and noncrit damage, we instead get the following:
+For a general damage calculation the above would be included in a way such as:
 
 ```
-GWmult = 1 + totalStatSheetCSD% * 140% * CSC%
-GWmult = 1 + ( (1+rawCSD%)*(1+50%)*(1+HH%)*(1+GF%) - 1 ) * 140% * CSC%
+GW_average_dmg = weaponDmg
+               * skillDmg%
+               * (1 + strength/1000)
+               * [ (1-CSC%)*(1+additive%) + CSC%*( 1.7*additive% + (2.55+2.55*rawCSD%)*(1+HH%)*(1+GF%) ) ]
+               * ...
 ```
 
-and excluding any multiplicative bonuses we can simplify to:
+## Comparing season 4 and season 5 versions of Gushing Wounds
 
-```
-GWmult = 1 + (2.1*rawCSD% + 0.7) * CSC%
-```
+(Disclaimer, the below images are only valid for crits, they do not show general dmg increases)
 
-When I say pairing with CSC% for general damage calculations I mean using it in the context of something like:
+The first 2 images in the below figure shows the damage increase of having Gushing Wounds in season 4 and season 5 as a funcion of statsheet CSD% and total additive dmg. We can see that in season 4 Gushing Wounds was a pure CSD multiplier that didn't rely on additive dmg, and you could reach multipliers of x80 or more with sufficient CSD. In season 5 the formulation changed to require additive dmg be taken into account when calculating the gain of Gushing Wounds, as shown in the 2nd image. You would theorically still be able to have an x80 gain with Gushing Wounds, but that requires having basically no other additive dmg but CSD which would likely be inefficient in terms of damage ouput.
 
-```
-FlayDoT = weaponDmg
-        * skillDmg%
-        * (1 + strength/1000)
-        * (1 + additiveDmg% + vulnDmg%)
-        * (1 + totalStatSheetCSD% * 140% * CSC%)
-        * (1 + hemorrhage%)
-        * ...
-```
+The 3rd image is a relative comparison between season 4 and season 5 Gushing Wounds, showing how much worse the S5 version is compared to S4. For example, if I have 1500% total additive dmg and 5000% statsheet CSD, my bleed crits will be doing approximately x10 times less damage in S5 compared to S4.
 
-I should note that the above example calculation for `FlayDot` with Gushing Wounds enabled is unique, in that normal bleed (and DoT) calculations simply exclude the row pertaining to crits as they normally can't crit, and the calculations for normal direct hits have to include the CSD% part in the `additive+vulnDmg` row/bucket in order to include the effect of critical strikes.
+<p align="center">
+    <img src="images/GW_S4_S5.png">
+</p>
+
+An interesting behaviour also occurs in the S5 formulation with CSD multipliers that affect the statsheet CSD. Because the statsheet CSD dmg is now used in the additive bucket, CSD multipliers like Heavy Handed and Grandfather (GF) generally do not result in bleed crits being the stated amount bigger (like 100% bigger in the case of GF), that will only be the case when we have 0% additive dmg. Rather, in the general case with some mixture of additive and CSD dmg, CSD multipliers will result in less than their stated amount as seen in the right-hand image below.
+
+This effect was reversed with Gushing Wounds in season 4 (see left-hand image below), where CSD multipliers in the **worst** case would result in a damage increase of their stated amount at an infinite amount of CSD%, which for less and less CSD% would maximize at an increase of 23.5% of the CSD multiplier with 0% raw CSD.
+
+So all in all, both raw CSD% and CSD multipliers are nerfed considerably for Gushing Wounds in season 5.
+
+<p align="center">
+    <img src="images/GW_GF_multiplier.png">
+</p>
 
 Go to next page [Home](Home)
