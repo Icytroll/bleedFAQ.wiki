@@ -1,4 +1,4 @@
-_Updated for season 4_
+_Updated for season 5_
 
 ## Predicting stacked DoT amount and tick damage on a target as a function of time
 
