@@ -102,7 +102,7 @@ As we can see the green line (Prediction with dmg vs healthy) follows the initia
 
 ```
 Variables w/o dmg vs healthy:
-dotAtk  = 3342 * 134.4% * (1+1370/1000) * (1+197.5%) * (1-74%) / 0.1
+dotAtk  = 3342 * 134.4% * (1+1370/1000) * (1+197.5%) * (1-74%) * 0.1
         = 823.4
 dotMax  = 823.4 * 5 * 60/21
         = 823.4 * 5 * 2.857
